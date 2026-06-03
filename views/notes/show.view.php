@@ -8,11 +8,12 @@
     </div>
   </header>
   <main>
+    <a href="/notes/edit?id=<?= $note['id'] ?>" class="text-white hover:underline bg-blue-500 px-5 py-2 rounded-[12px] ">Edit</a>
     <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
       <ul>
         <li class="text-white underline"><?= $note['body'] ?></li>
-        <form class="mt-6" method="POST">
-          <input type="hidden" name="_method" value="DELETE">
+        <form class="mt-6" method="POST" action="/note">
+          <!-- <input type="hidden" name="_method" value="DELETE"> -->
           <input type="hidden" name="id" value="<?= $note['id'] ?>">
           <button class="bg-red-700 px-5 py-2 rounded-[12px] text-white" href="">Delete</button>
         </form>

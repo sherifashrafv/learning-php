@@ -1,6 +1,9 @@
 <?php
 
 
+session_start();
+
+
 const BASE_PATH = __DIR__ . '/../';
 
 require BASE_PATH . 'Core/functions.php';
@@ -17,6 +20,8 @@ spl_autoload_register(function ($class) {
 });
 
 
+require base_path("bootstrap.php");
+
 
 $router = new \Core\Router();
 
@@ -26,6 +31,11 @@ $routes = require base_path('routes.php');
 $uri = parse_url($_SERVER['REQUEST_URI'])['path'];
 
 $method = $_SERVER['REQUEST_METHOD'];
+
+// HTML forms can only send GET/POST; treat _method (e.g. PATCH) as the real verb.
+if ($method === 'POST' && isset($_POST['_method'])) {
+    $method = strtoupper($_POST['_method']);
+}
 
 $router->route($uri, $method);
 

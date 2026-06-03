@@ -1,5 +1,5 @@
 <?php
-
+$_SESSION['name'] = "sherif";
 
 
 $books = [
@@ -7,7 +7,7 @@ $books = [
         "name" => "Do Androids Dream of Electric Sheep?",
         "author" => "Philip K. Dick",
         "purchaseUrl" => "https://www.amazon.com/Do-Androids-Dream-Electric-Sheep/dp/0345404475",
-        "releaseYear" => 1968
+        "releaseYear" => 1968   
     ],
     [
         "name" => "The Way of Kings",

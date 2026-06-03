@@ -6,7 +6,8 @@
       <header class="relative bg-gray-800 border-b border-white/10">
         <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
           <h1 class="text-3xl font-bold tracking-tight text-white">
-            <?= htmlspecialchars($heading) ?>
+            <!-- <?= htmlspecialchars($heading) ?> -->
+             Hi, <?= $_SESSION['user']['email'] ?? 'Guest' ?>
           </h1>
         </div>
       </header>

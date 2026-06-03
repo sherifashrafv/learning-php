@@ -43,6 +43,11 @@ class Database
     return $this->statement->fetchAll();
   }
 
+  public function id()
+  {
+    return $this->connection->lastInsertId();
+  }
+
   public function findOrFail()
   {
     $result = $this->find();
